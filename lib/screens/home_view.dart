@@ -21,7 +21,20 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.blue[50],
+      //! Changed UI
+      backgroundColor:
+          Provider.of<WeatherController>(
+                    context,
+                    listen: false,
+                  ).location?.condition ==
+                  'Sunny' ||
+              Provider.of<WeatherController>(
+                    context,
+                    listen: false,
+                  ).location?.condition ==
+                  'Clear'
+          ? Colors.blue[50]
+          : const Color.fromARGB(255, 60, 159, 230),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 32.0),
